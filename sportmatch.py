@@ -6,7 +6,7 @@ import time
 st.set_page_config(page_title="SportMatch", page_icon="⚽", layout="wide")
 
 # ⚠️⚠️⚠️ IMPORTANTE: PEGA TU API KEY AQUÍ ABAJO ⚠️⚠️⚠️
-API_KEY = "PEGA_AQUI_TU_API_KEY"
+API_KEY = st.secrets["GOOGLE_API_KEY"]
 
 # Configuración de Gemini
 try:
@@ -166,4 +166,5 @@ elif menu == "🤖 El Profe (IA)":
                 # 3. Guardar respuesta de la IA
                 st.session_state.messages.append({"role": "assistant", "content": full_response})
             except Exception as e:
+
                 st.error("Error conectando con el cerebro de Google. Revisa tu API KEY.")
